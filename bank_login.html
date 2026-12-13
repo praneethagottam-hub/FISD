@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+    font-family: Arial;
+    background: linear-gradient(to right, #141e30, #243b55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+form {
+    background: white;
+    padding: 30px;
+    width: 300px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px gray;
+}
+
+h2 {
+    color: #243b55;
+    text-align: center;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin-top: 8px;
+    border-radius: 5px;
+    border: 1px solid gray;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: #243b55;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+    </style>
+<title>Simple Bank Login</title>
+</head>
+<body>
+
+<h2>🏦 Bank Login</h2>
+
+<p>Welcome to our Bank!</p>
+
+<form id="loginForm">
+    <label>Username:</label><br>
+    <input type="text" id="username" placeholder="Enter Username">
+    <br><br>
+
+    <label>Password:</label><br>
+    <input type="password" id="password" placeholder="Enter Password">
+    <br><br>
+
+    <button type="submit">Login</button>
+</form>
+<p id="message"></p>
+<script>
+
+document.getElementById("loginForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+
+    let message = document.getElementById("message");
+
+    if (username.length < 8 || username.length > 15) {
+        message.innerHTML = "Username must be 8 to 15 characters!";
+        message.style.color = "red";
+        return;
+    }
+
+    let uppercase = /[A-Z]/.test(password);
+    let digit = /[0-9]/.test(password);
+    let special = /[^A-Za-z0-9\s]/.test(password);
+    let space = /\s/.test(password);
+
+    if (password.length < 8 || password.length > 15) {
+        message.innerHTML = "Password must be 8 to 15 characters!";
+        message.style.color = "red";
+    }
+
+    else if (!uppercase) {
+        message.innerHTML = "Add one uppercase letter!";
+        message.style.color = "red";
+    }
+
+    else if (!digit) {
+        message.innerHTML = "Add one digit!";
+        message.style.color = "red";
+    }
+
+    else if (!special) {
+        message.innerHTML = "Add one special character!";
+        message.style.color = "red";
+    }
+
+    else if (space) {
+        message.innerHTML = "Spaces are not allowed!";
+        message.style.color = "red";
+    }
+
+    else {
+        message.innerHTML = "Login Validation Successful!";
+        message.style.color = "green";
+    }
+
+});
+
+</script>
+</body>
+</html>
